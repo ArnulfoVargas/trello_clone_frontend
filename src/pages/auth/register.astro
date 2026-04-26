@@ -1,0 +1,15 @@
+---
+import RedirectionLabel from "@components/astro/auth/RedirectionLabel.astro";
+import RegisterForm from "@components/vue/auth/RegisterForm.vue";
+import AuthLayout from "@layouts/AuthLayout.astro";
+
+export const prerender = true;
+---
+
+<AuthLayout title="register">
+    <h1 class="text-2xl text-center">Register</h1>
+
+    <RegisterForm client:load></RegisterForm>
+
+    <RedirectionLabel question="Already have an account?" redirectTxt="Log in" page="/auth/login"/>
+</AuthLayout>

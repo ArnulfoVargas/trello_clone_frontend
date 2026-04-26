@@ -1,0 +1,30 @@
+---
+interface Props {
+    question : string,
+    redirectTxt : string,
+    page: string
+}
+
+const {question, redirectTxt, page} = Astro.props
+---
+
+<div class="flex justify-center items-center gap-2 mt-2">
+    <div class="h-0.5 w-5 separator"></div>
+    <small class="separator">OR</small>
+    <div class="h-0.5 w-5 separator"></div>
+</div>
+<div class="flex flex-col justify-center items-center">
+    <p class="separator">{question}</p>
+    <a class="" href={page}>{redirectTxt}</a>
+</div>
+
+
+<style>
+    @reference "../../styles/global.css";
+    div.separator {
+        @apply bg-gray-400
+    }
+    .separator {
+        @apply text-gray-400
+    }
+</style>
