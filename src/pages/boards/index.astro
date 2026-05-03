@@ -1,0 +1,28 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Title from "@components/vue/nav/Title.vue"
+import LogOutBtn from "@components/vue/nav/LogOutBtn.vue"
+import BoardsGrid from "@components/vue/Boards/BoardsGrid.vue"
+import CreateBoard from "@components/vue/Boards/CreateBoard.vue"
+---
+
+<BaseLayout title="Boards">
+    <div slot="nav" class="h-10 grid grid-cols-4">
+
+        <div class="col-span-2 md:col-span-3">
+            <Title client:load/>
+        </div>
+
+        <div class="col-span-2 md:col-span-1 col w-full h-full flex justify-end items-center">
+            <LogOutBtn client:load></LogOutBtn>
+        </div>
+    </div>
+
+    <div slot="content">
+        <div class="flex justify-between items-center mt-8 mb-5">
+            <h2 class="text-xl font-medium">Boards</h2>
+            <CreateBoard client:load></CreateBoard>
+        </div>
+        <BoardsGrid client:load></BoardsGrid>
+    </div>
+</BaseLayout>

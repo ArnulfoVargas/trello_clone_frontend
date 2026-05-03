@@ -18,6 +18,9 @@
       "@components/*": [
         "./src/components/*"
       ],
+      "@stores/*" : [
+        "./src/stores/*"
+      ]
     },
     "jsx": "preserve"
   }

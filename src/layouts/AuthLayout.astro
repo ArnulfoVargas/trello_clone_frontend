@@ -1,4 +1,5 @@
 ---
+import CookiesExists from "@components/vue/Cookies/CookiesExists.vue";
 import "@styles/global.css"
 import { ClientRouter } from "astro:transitions";
 
@@ -26,6 +27,8 @@ export const prerender = true;
             transition:name="inputs-field"
             transition:animate="slide"
         >
+            <CookiesExists client:load/>
+            
             <slot></slot>
         </section>
     </main>

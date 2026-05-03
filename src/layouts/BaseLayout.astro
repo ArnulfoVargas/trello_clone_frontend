@@ -1,0 +1,33 @@
+---
+import RestrictedRoute from '@components/vue/Cookies/RestrictedRoute.vue';
+import "@styles/global.css"
+import UserFetch from "@components/vue/user/UserFetch.vue"
+
+interface Props {
+    title : string
+}
+
+const {
+    title
+} = Astro.props;
+
+export const prerender = true;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+</head>
+<body class="px-10 pt-5 max-w-[1000px] mx-auto">
+    <RestrictedRoute client:load></RestrictedRoute>
+    <UserFetch client:load/>
+    <nav>
+        <slot name="nav"></slot>
+    </nav>
+    <main>
+        <slot name="content"></slot>
+    </main>
+</body>
+</html>
